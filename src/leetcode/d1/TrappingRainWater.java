@@ -1,5 +1,8 @@
-package leetcode;
+package leetcode.d1;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.Stack;
 import java.util.function.IntSupplier;
 
 /**
@@ -13,7 +16,26 @@ import java.util.function.IntSupplier;
 public class TrappingRainWater {
 
     public int trap(int[] height) {
-        throw new UnsupportedOperationException("TODO: 实现 trap");
+        Deque<Integer> stack=new ArrayDeque<>();
+        stack.push(0);
+        int ans=0;
+        for(int i=1;i<height.length;i++){
+            if(stack.isEmpty()){
+                stack.push(i);
+                continue;
+            }
+            int lst=0;
+            while(!stack.isEmpty() && height[stack.peek()]<=height[i]){
+                ans+=(i-stack.peek()-1)*(height[stack.peek()]-lst);
+                lst=height[stack.peek()];
+                stack.pop();
+            }
+            if(!stack.isEmpty()){
+                ans+=(i-stack.peek()-1)*(height[i]-lst);
+            }
+            stack.push(i);
+        }
+        return ans;
     }
 
     private static int passed = 0;

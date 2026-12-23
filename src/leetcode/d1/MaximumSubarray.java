@@ -1,4 +1,4 @@
-package leetcode;
+package leetcode.d1;
 
 import java.util.function.IntSupplier;
 
@@ -13,7 +13,15 @@ import java.util.function.IntSupplier;
 public class MaximumSubarray {
 
     public int maxSubArray(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 实现 maxSubArray");
+        int n=nums.length;
+        int[] dp=new int[n];
+        int ans=nums[0];
+        dp[0]=nums[0];
+        for(int k=1;k<n;k++){
+            dp[k]=Math.max(dp[k-1]+nums[k],nums[k]);
+            ans=Math.max(ans,dp[k]);
+        }
+        return ans;
     }
 
     private static int passed = 0;

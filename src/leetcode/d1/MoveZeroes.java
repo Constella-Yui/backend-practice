@@ -1,4 +1,4 @@
-package leetcode;
+package leetcode.d1;
 
 import java.util.Arrays;
 import java.util.function.Supplier;
@@ -14,7 +14,14 @@ import java.util.function.Supplier;
 public class MoveZeroes {
 
     public void moveZeroes(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 实现 moveZeroes");
+        int l=0,r=0;
+        while(r<nums.length){
+            while(r+1<nums.length&&nums[r]==0){r++;}
+            nums[l++]=nums[r++];
+        }
+        while(l<nums.length){
+            nums[l++]=0;
+        }
     }
 
     private static int passed = 0;

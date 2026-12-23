@@ -1,5 +1,7 @@
-package leetcode;
+package leetcode.d1;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.IntSupplier;
 
 /**
@@ -13,7 +15,19 @@ import java.util.function.IntSupplier;
 public class LongestConsecutiveSequence {
 
     public int longestConsecutive(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 实现 longestConsecutive");
+        Map<Integer, Integer> map = new HashMap<>();
+        for(int num:nums) map.put(num,1);
+        int ans=0;
+        for(int num:nums){
+            if(map.get(num)==1){
+                map.put(num,0);
+                int l=num,r=num;
+                while(map.containsKey(l-1)){map.put(--l,0);}
+                while(map.containsKey(r+1)){map.put(++r,0);}
+                ans=Math.max(ans,r-l+1);
+            }
+        }
+        return ans;
     }
 
     private static int passed = 0;

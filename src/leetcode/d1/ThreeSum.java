@@ -1,8 +1,6 @@
-package leetcode;
+package leetcode.d1;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.function.Supplier;
 
 /**
@@ -16,7 +14,32 @@ import java.util.function.Supplier;
 public class ThreeSum {
 
     public List<List<Integer>> threeSum(int[] nums) {
-        throw new UnsupportedOperationException("TODO: 实现 threeSum");
+        List<List<Integer>> ans=new ArrayList<>();
+        Arrays.sort(nums);
+        for(int i=0;i<nums.length-2;i++){
+            if(nums[i]>0)break;
+            if(i>0&&nums[i]==nums[i-1]){continue;}
+            int l=i+1,r=nums.length-1;
+            while(l<r){
+                int sum=nums[i]+nums[l]+nums[r];
+                if(sum==0){
+                    List<Integer> list = new ArrayList<>();
+                    list.add(nums[i]);
+                    list.add(nums[l]);
+                    list.add(nums[r]);
+                    ans.add(list);
+                    while (l < r && nums[l] == nums[l + 1]) l++;
+                    while (l < r && nums[r] == nums[r - 1]) r--;
+                    l++;
+                    r--;
+                }
+                else if(sum>0){
+                    r--;
+                }
+                else l++;
+            }
+        }
+        return ans;
     }
 
     private static int passed = 0;

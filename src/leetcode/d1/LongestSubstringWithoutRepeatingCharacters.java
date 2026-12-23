@@ -1,4 +1,4 @@
-package leetcode;
+package leetcode.d1;
 
 import java.util.function.IntSupplier;
 
@@ -13,7 +13,22 @@ import java.util.function.IntSupplier;
 public class LongestSubstringWithoutRepeatingCharacters {
 
     public int lengthOfLongestSubstring(String s) {
-        throw new UnsupportedOperationException("TODO: 实现 lengthOfLongestSubstring");
+        int l=0,r=-1;
+        int ans=0;
+        int[] cnt=new int[300];
+        while(l<s.length()&&r<s.length()){
+            while(r+1<s.length()&&cnt[s.charAt(r+1)]==0){
+                r++;
+                cnt[s.charAt(r)]++;
+            }
+            ans=Math.max(ans,r-l+1);
+            if(r+1==s.length())break;
+            while(s.charAt(l)!=s.charAt(r+1)){
+                cnt[s.charAt(l++)]--;
+            }
+            cnt[s.charAt(l++)]--;
+        }
+        return ans;
     }
 
     private static int passed = 0;

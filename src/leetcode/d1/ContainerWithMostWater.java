@@ -1,7 +1,7 @@
-package leetcode;
+package leetcode.d1;
 
 import java.util.function.IntSupplier;
-
+//需回看
 /**
  * 11. 盛最多水的容器（Medium）
  * https://leetcode.cn/problems/container-with-most-water/
@@ -13,7 +13,14 @@ import java.util.function.IntSupplier;
 public class ContainerWithMostWater {
 
     public int maxArea(int[] height) {
-        throw new UnsupportedOperationException("TODO: 实现 maxArea");
+        int l=0,r=height.length-1;
+        int ans=Integer.MIN_VALUE;
+        while(l<r){
+            ans=Math.max(ans,Math.min(height[l],height[r])*(r-l));
+            if(height[l]<height[r])l++;
+            else r--;
+        }
+        return ans;
     }
 
     private static int passed = 0;

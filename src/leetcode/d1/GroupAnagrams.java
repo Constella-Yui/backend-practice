@@ -1,8 +1,6 @@
-package leetcode;
+package leetcode.d1;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 import java.util.function.Supplier;
 
 /**
@@ -16,7 +14,21 @@ import java.util.function.Supplier;
 public class GroupAnagrams {
 
     public List<List<String>> groupAnagrams(String[] strs) {
-        throw new UnsupportedOperationException("TODO: 实现 groupAnagrams");
+        List<List<String>> ans = new ArrayList<>();
+        Map<String,List<String>> map = new HashMap<>();
+        for(String s:strs){
+            char[] arr=s.toCharArray();
+            Arrays.sort(arr);
+            String temp=new String(arr);
+            if(!map.containsKey(temp)){
+                map.put(temp,new ArrayList<>());
+            }
+            map.get(temp).add(s);
+        }
+        for(List<String> list:map.values()){
+            ans.add(list);
+        }
+        return ans;
     }
 
     private static int passed = 0;

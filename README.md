@@ -2,7 +2,7 @@
 
 Java 后端练习仓库 · JDK 21 · IntelliJ IDEA
 
-配合《Java基础详解（一）：语言核心》按轮次练习；Hot 100 刷题单独放在 `src/leetcode/`。
+配合《Java基础详解（一）：语言核心》按轮次练习；Hot 100 刷题按天放在 `src/leetcode/d1/` ~ `d10/`。
 
 ## 目录结构
 
@@ -32,7 +32,9 @@ src/
 │   ├── r17/         # 3.10.1~3.10.4 JVM 内存结构、对象、GC
 │   └── r18/         # 3.10.5~3.10.9 类加载、字节码/JIT、排查工具、调优
 ├── maven/r19/       # 3.11 Maven（面试优先级低）
-└── leetcode/        # LeetCode Hot 100 刷题代码
+└── leetcode/        # LeetCode Hot 100，按天分目录 d1/ ~ d10/，包名 leetcode.dN
+    ├── d1/          # Day 1：哈希 + 双指针 + 滑动窗口（10 题）
+    └── d2/ ~ d10/   # 后续每天一建，代码文件直接放当天目录
 notes/               # 错题本、复盘记录、10 天实习面试练习计划
 ```
 
@@ -71,6 +73,7 @@ notes/               # 错题本、复盘记录、10 天实习面试练习计划
 - 一题一文件，一个 `public` 类，类名与文件名一致
 - 每个文件带 `main` 自测，保证可独立运行
 - 辅助类写成非 `public`，放在同一个文件里
+- LeetCode 按天建包：`src/leetcode/d1/TwoSum.java` → 第一行 `package leetcode.d1;`；类名用英文题名的 UpperCamelCase（`TwoSum`、`ThreeSum`、`ContainerWithMostWater`），每天新建 `dN/`，不要堆在 `src/leetcode/` 根目录
 
 ## 命令行编译运行
 
@@ -78,6 +81,10 @@ notes/               # 错题本、复盘记录、10 天实习面试练习计划
 cd C:/Users/Lenovo/Desktop/后端学习/practice
 javac -encoding UTF-8 -d out src/syntax/r1/Ex1.java
 java -cp out syntax.r1.Ex1
+
+# LeetCode 某一天：编译当天目录，运行写全限定类名（包名.类名）
+javac -encoding UTF-8 -d out src/leetcode/d1/*.java
+java -cp out leetcode.d1.TwoSum
 ```
 
 IDEA 中直接点击 `main` 方法左侧的绿色三角运行，输出目录 `out/` 已被 `.gitignore` 忽略。

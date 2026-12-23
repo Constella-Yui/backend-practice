@@ -1,5 +1,6 @@
-package leetcode;
+package leetcode.d1;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -14,7 +15,27 @@ import java.util.function.Supplier;
 public class FindAllAnagramsInAString {
 
     public List<Integer> findAnagrams(String s, String p) {
-        throw new UnsupportedOperationException("TODO: 实现 findAnagrams");
+        List<Integer> ans = new ArrayList<>();
+        int n=s.length(),m=p.length();
+        if(m>n)return ans;
+        int[][] arr=new int[n+1][26];
+        int[] cnt=new int[26];
+        for(char c:p.toCharArray()){cnt[c-'a']++;}
+        for(int i=1;i<=n;i++){
+            char c=s.charAt(i-1);
+            arr[i][c-'a']++;
+            for(int j=0;j<26;j++){
+                arr[i][j]+=arr[i-1][j];
+            }
+        }
+        for(int i=1;i+m-1<=n;i++){
+            boolean flag=true;
+            for(int j=0;j<26;j++){
+                if(arr[i+m-1][j]-arr[i-1][j]!=cnt[j])flag=false;
+            }
+            if(flag){ans.add(i-1);}
+        }
+        return ans;
     }
 
     private static int passed = 0;
