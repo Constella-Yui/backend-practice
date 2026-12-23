@@ -19,8 +19,21 @@ src/
 ├── generics/r7/     # 3.4 泛型类/方法、类型擦除、通配符 PECS、统一返回
 ├── io/r8/           # 3.5 File/Path、字节流/字符流、序列化、BIO/NIO/AIO、零拷贝
 ├── reflect/r9/      # 3.6 反射 + 3.7 注解（含自定义注解 + 反射读取）
+├── collection/
+│   ├── r10/         # 3.8.1~3.8.5 集合框架、ArrayList、Set 家族
+│   ├── r11/         # 3.8.6~3.8.8 HashMap、LinkedHashMap/LRU、TreeMap
+│   └── r12/         # 3.8.9~3.8.14 ConcurrentHashMap、Queue、COW、工具类
+├── concurrency/
+│   ├── r13/         # 3.9.1~3.9.6 线程基础、状态、JMM、volatile
+│   ├── r14/         # 3.9.7~3.9.10 synchronized、ReentrantLock、AQS、读写锁
+│   ├── r15/         # 3.9.11~3.9.15 CAS、原子类、ThreadLocal、线程池、JUC 工具
+│   └── r16/         # 3.9.16~3.9.20 CompletableFuture、ForkJoin、死锁、生产者消费者
+├── jvm/
+│   ├── r17/         # 3.10.1~3.10.4 JVM 内存结构、对象、GC
+│   └── r18/         # 3.10.5~3.10.9 类加载、字节码/JIT、排查工具、调优
+├── maven/r19/       # 3.11 Maven（面试优先级低）
 └── leetcode/        # LeetCode Hot 100 刷题代码
-notes/               # 错题本与复盘记录
+notes/               # 错题本、复盘记录、10 天实习面试练习计划
 ```
 
 ## 进度
@@ -28,7 +41,7 @@ notes/               # 错题本与复盘记录
 | 轮次 | 内容 | 状态 | 日期 |
 |---|---|---|---|
 | R1 | 3.1.1~3.1.7 语法基础 | ✅ | 2026-12-23 |
-| R2 | 3.1.8~3.1.12 String/包装类/参数传递 | ⬜ | |
+| R2 | 3.1.8~3.1.12 String/包装类/参数传递 | ✅ | 2026-12-23 |
 | R3 | 3.2 类、初始化顺序、封装、继承、多态 | ⬜ | |
 | R4 | 3.2 抽象类/接口、final、Object、内部类、枚举、record | ⬜ | |
 | R5 | 3.2 Lambda、Stream、Optional、设计模式 | ⬜ | |
@@ -36,9 +49,21 @@ notes/               # 错题本与复盘记录
 | R7 | 3.4 泛型 | ⬜ | |
 | R8 | 3.5 IO 与 NIO | ⬜ | |
 | R9 | 3.6 反射 + 3.7 注解 | ⬜ | |
+| R10 | 3.8.1~3.8.5 集合框架、ArrayList、Set 家族 | ⬜ | |
+| R11 | 3.8.6~3.8.8 HashMap、LinkedHashMap/LRU、TreeMap | ⬜ | |
+| R12 | 3.8.9~3.8.14 ConcurrentHashMap、Queue、COW、工具类 | ⬜ | |
+| R13 | 3.9.1~3.9.6 线程基础、状态、JMM、volatile | ⬜ | |
+| R14 | 3.9.7~3.9.10 synchronized、ReentrantLock、AQS、读写锁 | ⬜ | |
+| R15 | 3.9.11~3.9.15 CAS、原子类、ThreadLocal、线程池、JUC 工具 | ⬜ | |
+| R16 | 3.9.16~3.9.20 CompletableFuture、ForkJoin、死锁、生产者消费者 | ⬜ | |
+| R17 | 3.10.1~3.10.4 JVM 内存结构、对象、GC | ⬜ | |
+| R18 | 3.10.5~3.10.9 类加载、字节码/JIT、排查工具、调优 | ⬜ | |
+| R19 | 3.11 Maven（面试优先级低，10 天计划内可选） | ⬜ | |
 | Hot 100 | 10 天刷题计划 | ⬜ | |
 
 状态标记：⬜ 未开始 · 🟡 进行中 · ✅ 已完成
+
+10 天面试导向练习计划见 [notes/10天实习面试练习计划.md](notes/10天实习面试练习计划.md)。
 
 ## 书写约定
 
