@@ -13,11 +13,28 @@ import java.util.function.Supplier;
  */
 public class RotateArray {
 
-    public void rotate(int[] nums, int k) {
-        // TODO: 在这里写你的解法
-        throw new UnsupportedOperationException("TODO: rotate");
+//    public void rotate(int[] nums, int k) {
+//        int n = nums.length;
+//        int[] cur=new int[2*n];
+//        k%=n;
+//        for(int i=0;i<n;i++)cur[i]=cur[i+n]=nums[i];
+//        for(int i=0;i<n;i++)nums[i]=cur[i+n-k];
+//    }
+//  方法二：
+    public void rotate(int[] nums,int k){
+        int n=nums.length;
+        k%=n;
+        reverse(nums,0,n-1);
+        reverse(nums,0,k-1);
+        reverse(nums,k,n-1);
     }
-
+    public void reverse(int[] nums,int start,int end){
+        while(start<end){
+            int temp=nums[start];
+            nums[start++]=nums[end];
+            nums[end--]=temp;
+        }
+    }
     private static int passed = 0;
     private static int failed = 0;
 

@@ -14,8 +14,32 @@ import java.util.function.Supplier;
 public class MinimumWindowSubstring {
 
     public String minWindow(String s, String t) {
-        // TODO: 在这里写你的解法
-        throw new UnsupportedOperationException("TODO: minWindow");
+        int[] cnt=new int[300];
+        int[] cur=new int[300];
+        int n=s.length();
+        for(char c:t.toCharArray()){cnt[(int)c]++;}
+        int l=0,r=-1;
+        int ql=0,qr=-1;
+        while(l<n&&r<n){
+            while(r+1<n&&!check(cnt,cur)){
+                cur[(int)s.charAt(++r)]++;
+            }
+            if(check(cnt,cur)){
+                if(qr==-1||qr-ql>r-l){
+                    ql=l;
+                    qr=r;
+                }
+                cur[(int)s.charAt(l++)]--;
+            }
+            else break;
+        }
+        return qr==-1?"":s.substring(ql,qr+1);
+    }
+    public boolean check(int[] cnt,int[] cur){
+        for(int i=0;i<300;i++){
+            if(cnt[i]>cur[i])return false;
+        }
+        return true;
     }
 
     private static int passed = 0;

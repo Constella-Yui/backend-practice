@@ -1,6 +1,8 @@
 package leetcode.d3;
 
+import java.util.ArrayDeque;
 import java.util.Arrays;
+import java.util.Deque;
 import java.util.function.Supplier;
 
 /**
@@ -14,8 +16,32 @@ import java.util.function.Supplier;
 public class SlidingWindowMaximum {
 
     public int[] maxSlidingWindow(int[] nums, int k) {
-        // TODO: 在这里写你的解法（Deque<Integer> dq = new ArrayDeque<>();）
-        throw new UnsupportedOperationException("TODO: maxSlidingWindow");
+        Deque<Integer> deque = new ArrayDeque<>();
+        int n=nums.length;
+        int[] res = new int[n-k+1];
+        for(int i=0;i<k;i++){
+            if(deque.isEmpty()||nums[i]<nums[deque.peekLast()]){
+                deque.addLast(i);
+            }
+            else{
+                while(!deque.isEmpty()&&nums[deque.peekLast()]<nums[i]){
+                    deque.pollLast();
+                }
+                deque.addLast(i);
+            }
+        }
+        res[0]=nums[deque.peekFirst()];
+        for(int i=k;i<n;i++){
+            while(!deque.isEmpty()&&deque.peekFirst()<i+1-k){
+                deque.pollFirst();
+            }
+            while(!deque.isEmpty()&&nums[deque.peekLast()]<nums[i]){
+                deque.pollLast();
+            }
+            deque.addLast(i);
+            res[i-k+1]=nums[deque.peekFirst()];
+        }
+        return res;
     }
 
     private static int passed = 0;
